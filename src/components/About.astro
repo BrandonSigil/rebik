@@ -18,14 +18,16 @@ import portrait from '../assets/brand/peter-portrait-2026.jpg';
       <p>And my current vice? Playing Monopoly Deal with my wife in pubs, cafés, and pretty much anywhere there’s a flat surface. It’s all fun and games until someone steals Park Lane.</p>
     </div>
 
-    <aside class="visa" data-reveal aria-labelledby="visa-title">
-      <div class="visa__flags">
-        <Icon name="flag-uk" label="United Kingdom flag" />
-        <Icon name="flag-scotland" label="Scotland flag" />
-      </div>
-      <h3 id="visa-title" class="t-h4">UK Skilled Worker Sponsorship</h3>
-      <p>I’m preparing to relocate to Glasgow with my wife (a UK citizen) to be closer to family as we welcome our first child in March 2027. I’m currently seeking opportunities with UK employers able to provide Skilled Worker visa sponsorship.</p>
-    </aside>
+    {site.showSponsorship && (
+      <aside class="visa" data-reveal aria-labelledby="visa-title">
+        <div class="visa__flags">
+          <Icon name="flag-uk" label="United Kingdom flag" />
+          <Icon name="flag-scotland" label="Scotland flag" />
+        </div>
+        <h3 id="visa-title" class="t-h4">UK Skilled Worker Sponsorship</h3>
+        <p>I’m preparing to relocate to Glasgow with my wife (a UK citizen) to be closer to family as we welcome our first child in March 2027. I’m currently seeking opportunities with UK employers able to provide Skilled Worker visa sponsorship.</p>
+      </aside>
+    )}
 
     <a href={site.mailto} class="btn" data-reveal>Let’s Talk</a>
   </div>

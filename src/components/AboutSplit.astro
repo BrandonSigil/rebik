@@ -1,6 +1,7 @@
 ---
 /**
  * About (tinker / 2026 theme): bio on the left, UK sponsorship card on the right, virtual CV underneath (AboutCV).
+ * With site.showSponsorship off, the heading sits on the left and the bio on the right instead.
  * The Intro section above already says hello and shows the portrait, so this one skips both.
  * About.astro (centred, with portrait) is kept for the original theme.
  */
@@ -9,10 +10,12 @@ import { site } from '../data/site';
 import AboutCV from './AboutCV.astro';
 ---
 <section class="section asplit" id="about" aria-labelledby="about-title">
-  <div class="container asplit__grid">
+  <div class:list={['container', 'asplit__grid', !site.showSponsorship && 'asplit__grid--solo']}>
     <div class="asplit__bio">
-      <p class="asplit__eyebrow" data-reveal>About</p>
-      <h2 id="about-title" class="t-display" data-reveal style="--i:1">More <span class="hl">about</span> me.</h2>
+      <div class="asplit__head">
+        <p class="asplit__eyebrow" data-reveal>About</p>
+        <h2 id="about-title" class="t-display" data-reveal style="--i:1">More <span class="hl">about</span> me.</h2>
+      </div>
       <div class="asplit__body" data-reveal style="--i:2">
         <p>My work sits where strategy meets execution: helping organisations define what they’re saying, how they say it, and how it comes to life through brand systems, campaigns, and communications.</p>
         <p>I’ve led work that delivered measurable results across engagement, recruitment, and audience reach. I’m drawn to projects with real-world impact, where clear communication can shift perceptions, support growth, and make things more useful and accessible.</p>
@@ -22,19 +25,21 @@ import AboutCV from './AboutCV.astro';
       </div>
     </div>
 
-    <aside class="visa" data-reveal style="--i:3" aria-labelledby="visa-title">
-      <div class="visa__flags">
-        <Icon name="flag-uk" label="United Kingdom flag" />
-        <Icon name="flag-scotland" label="Scotland flag" />
-      </div>
-      <h3 id="visa-title" class="visa__title">UK Skilled Worker Sponsorship</h3>
-      <p>I’m relocating to Glasgow with my wife (a UK citizen) to be closer to family as we welcome our first child in March 2027.</p>
-      <p>I’m looking for UK employers able to provide Skilled Worker visa sponsorship.</p>
-      <div class="visa__actions">
-        <a href={site.mailto} class="btn visa__btn">Let’s Talk</a>
-        <a href="/work/" class="btn btn--outline">See My Work</a>
-      </div>
-    </aside>
+    {site.showSponsorship && (
+      <aside class="visa" data-reveal style="--i:3" aria-labelledby="visa-title">
+        <div class="visa__flags">
+          <Icon name="flag-uk" label="United Kingdom flag" />
+          <Icon name="flag-scotland" label="Scotland flag" />
+        </div>
+        <h3 id="visa-title" class="visa__title">UK Skilled Worker Sponsorship</h3>
+        <p>I’m relocating to Glasgow with my wife (a UK citizen) to be closer to family as we welcome our first child in March 2027.</p>
+        <p>I’m looking for UK employers able to provide Skilled Worker visa sponsorship.</p>
+        <div class="visa__actions">
+          <a href={site.mailto} class="btn visa__btn">Let’s Talk</a>
+          <a href="/work/" class="btn btn--outline">See My Work</a>
+        </div>
+      </aside>
+    )}
   </div>
 
   <AboutCV />
@@ -50,6 +55,11 @@ import AboutCV from './AboutCV.astro';
     font-size: var(--fs-micro); color: var(--text-muted); margin-bottom: var(--space-4);
   }
   .asplit__body { margin-top: var(--space-6); display: grid; gap: 1.1em; font-size: var(--fs-body-lg); line-height: var(--lh-relaxed); max-width: 36rem; }
+
+  /* No sponsorship card: heading left, bio right */
+  .asplit__grid--solo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .asplit__grid--solo .asplit__bio { display: contents; }
+  .asplit__grid--solo .asplit__body { margin-top: 0; max-width: 42rem; }
 
   .visa {
     background: var(--bg-alt); border-radius: var(--radius-lg);
@@ -68,7 +78,7 @@ import AboutCV from './AboutCV.astro';
   .visa__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
 
   @media (max-width: 900px) {
-    .asplit__grid { grid-template-columns: 1fr; }
+    .asplit__grid, .asplit__grid--solo { grid-template-columns: 1fr; }
     .visa { max-width: 34rem; }
   }
   @media (prefers-reduced-motion: reduce) {
